@@ -42,6 +42,17 @@ been deleted or have expired already counts as missing *before* compaction:
 `get_row` raises `RowNotFoundError`, exactly as it will once compaction has
 thrown the empty record card away.
 
+## One Thing Compaction Does Change
+
+Compaction throws tombstones away, and a tombstone is what stops an old,
+late-arriving write from bringing a deleted column back (see
+[Tombstones](tombstones.md)). So after compaction, that protection is gone:
+an old write for the deleted column will be accepted again. Real databases
+like Cassandra deal with this by keeping each tombstone for a set waiting
+time (10 days unless you change it) before compaction may remove it,
+giving every computer time to hear about the delete. PyColDB removes
+tombstones as soon as you compact.
+
 ## When Does Compaction Happen?
 
 In real databases like Cassandra, compaction runs automatically in the background. In our educational version, you call it manually whenever you want to clean up. This lets you see exactly what's happening and learn how it works!

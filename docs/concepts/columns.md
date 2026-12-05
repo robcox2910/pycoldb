@@ -12,7 +12,9 @@ A column is like a **single cell** in a spreadsheet, but smarter. Each column ha
 
 Imagine you and your friend both try to update Alice's math grade at the same time. You write "A+" and your friend writes "A-". Which one wins?
 
-The **timestamp** solves this! Whichever write happened most recently wins. It's like a "last edited" date on a Google Doc.
+The **timestamp** solves this! The write with the newest timestamp wins, even if it arrives first. (If two writes have exactly the same timestamp, the one that arrives last wins.) This rule is called "last write wins". It's like a "last edited" date on a Google Doc.
+
+A timestamp here is a number of seconds since midnight on 1 January 1970, which is how computers often count time. If you don't give one, PyColDB uses the current time.
 
 ```python
 from pycoldb import Column
@@ -25,6 +27,20 @@ grade_v2 = Column(name="math", value="A+", timestamp=2000)
 
 # The column with timestamp 2000 is the most recent
 ```
+
+Here's "last write wins" in action. The newer grade is written first, then an older one turns up late and is ignored:
+
+```python
+from pycoldb import ColumnFamily, Column
+
+grades = ColumnFamily(name="grades")
+grades.put("alice", Column(name="math", value="A+", timestamp=2000))
+grades.put("alice", Column(name="math", value="B", timestamp=1000))  # older: ignored
+
+print(grades.get_column("alice", "math").value)  # A+
+```
+
+(A [column family](column_families.md) is a group of rows, like a gradebook. You'll meet it properly in a moment.)
 
 ## What Can Go in a Column?
 
