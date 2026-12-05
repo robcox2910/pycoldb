@@ -473,3 +473,13 @@ a good next step:
   crashes. See [saving safely](concepts/saving-safely.md).
 
 Or install PyColDB and compare it with yours: `pip install fromscratch-pycoldb`.
+
+<!-- series:next-tutorial:start -->
+## What's Next
+
+Want to go deeper? The [PyColDB docs](index.md) explain every idea from this tutorial in more detail and show what the full project can do.
+
+Next tutorial: [PyCrypt](https://robcox2910.github.io/pycrypt/tutorial/): you'll build a Caesar cipher and its cracker, a one-time pad, and toy RSA keys that lock, unlock and sign.
+
+Or pick any other tutorial from the [Build It Yourself](https://robcox2910.github.io/tutorials/) page. Each one stands on its own, so you can start wherever you like.
+<!-- series:next-tutorial:end -->
