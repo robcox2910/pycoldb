@@ -215,7 +215,7 @@ class Row:
         return len(self.column_names()) == 0
 
     def to_dict(self) -> dict[str, object]:
-        """Convert this row to a dictionary for serialization.
+        """Convert this row to a dictionary for serialisation.
 
         Returns:
             A dictionary with key, columns, and tombstones.

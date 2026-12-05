@@ -10,7 +10,7 @@ A **column family** is exactly like that gradebook:
 - Each row can have completely different columns
 
 In real databases like Apache Cassandra, column families are the main way
-data is organized. You create a column family for each type of data, and
+data is organised. You create a column family for each type of data, and
 then add rows with whatever columns make sense.
 
 Example:

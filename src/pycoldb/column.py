@@ -43,7 +43,7 @@ class Column:
     timestamp: float = field(default_factory=time.time)
 
     def to_dict(self) -> dict[str, str | int | float | bool | None]:
-        """Convert this column to a dictionary for serialization.
+        """Convert this column to a dictionary for serialisation.
 
         Returns:
             A dictionary with name, value, and timestamp keys.

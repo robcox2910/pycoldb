@@ -46,7 +46,7 @@ class TestTTLEntry:
         assert entry.is_expired(current_time=expired_time)
 
     def test_serialization_roundtrip(self) -> None:
-        """Verify TTLEntry roundtrip serialization."""
+        """Verify TTLEntry roundtrip serialisation."""
         original = TTLEntry(created_at=CREATED_AT_1000, ttl_seconds=TTL_60_SECONDS)
         restored = TTLEntry.from_dict(original.to_dict())
         assert restored.created_at == original.created_at
@@ -132,7 +132,7 @@ class TestTTLManager:
         assert manager.entry_count == expected_count
 
     def test_serialization_roundtrip(self) -> None:
-        """Verify TTLManager roundtrip serialization."""
+        """Verify TTLManager roundtrip serialisation."""
         manager = TTLManager()
         manager.set_ttl("row1", "col1", TTL_60_SECONDS)
         data = manager.to_dict()

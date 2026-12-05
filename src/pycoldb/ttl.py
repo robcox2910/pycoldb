@@ -129,7 +129,7 @@ class TTLManager:
     """
 
     def __init__(self, *, clock: Callable[[], float] | None = None) -> None:
-        """Initialize an empty TTL manager.
+        """Initialise an empty TTL manager.
 
         Args:
             clock: A function that returns the current time in epoch

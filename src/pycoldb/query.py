@@ -3,7 +3,7 @@
 Imagine you have a huge filing cabinet full of student records, sorted
 alphabetically. Sometimes you don't need ALL the records -- you just want:
 - Students from "A" to "M" (a **range query**)
-- Only the math and science grades, not everything (a **column filter**)
+- Only the maths and science grades, not everything (a **column filter**)
 
 This module lets you slice and dice the data in a column family
 efficiently, just like looking through only part of the filing cabinet
@@ -83,7 +83,7 @@ def column_filter(
     """Get only specific columns from a row.
 
     This is like looking at a student's record but only reading the
-    math and science grades, ignoring everything else.
+    maths and science grades, ignoring everything else.
 
     Args:
         row: The row to filter columns from.

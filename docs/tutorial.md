@@ -25,7 +25,7 @@ every time you run it.
 
 Make a new file called `tiny_coldb.py` and build it up as you go.
 
-## Step 1: Record cards that pick their own columns
+## Step 1: Record Cards That Pick Their Own Columns
 
 The smallest thing in the database is a cell: one value, plus the minute
 it was written. Some cells also have a time when they expire, but most
@@ -102,7 +102,7 @@ Alice's card has no music cell and Bob's has no science cell, so nothing
 is stored for subjects a student doesn't take. A spreadsheet would keep
 an empty box for each of them.
 
-## Step 2: The newest write wins
+## Step 2: The Newest Write Wins
 
 Imagine two teachers updating Bob's maths grade at nearly the same time,
 from two different computers. The messages can arrive in either order,
@@ -142,7 +142,7 @@ The late grade arrived last, but it was written first, so it lost. This
 rule is called "last write wins", where "last" means the newest
 timestamp.
 
-## Step 3: Cross it out with a tombstone
+## Step 3: Cross It Out With a Tombstone
 
 Deleting looks easy: just remove the cell. But think about that slow
 computer again. If Bob's music grade simply vanished, an old copy turning
@@ -213,7 +213,7 @@ The zombie from minute 15 was older than the tombstone, so it was
 turned away. The grade written at minute 25 was newer, so it replaced
 the tombstone.
 
-## Step 4: Sticky notes that fall off by themselves
+## Step 4: Sticky Notes That Fall Off by Themselves
 
 Some things are only worth keeping for a while, like a reminder that
 there's a test on Friday. TTL stands for "time to live". When you pass
@@ -258,7 +258,7 @@ After 29 minutes the note is still there. One minute later it has fallen
 off, and Dan drops out of `row_keys`. But the last line shows the cell is
 still sitting on his card, taking up room.
 
-## Step 5: Compaction tidies up
+## Step 5: Compaction Tidies Up
 
 Tombstones and expired cells are clutter. Nobody can read them, but they
 still take up space, and every read has to step over them. Compaction is
@@ -308,7 +308,7 @@ background without being asked. Cassandra also keeps a tombstone for a
 while before compaction is allowed to drop it (ten days by default), so
 every computer holding a copy has time to hear about the delete.
 
-## The whole program
+## The Whole Program
 
 Here's everything together, with a demo at the bottom that fills the
 gradebook, fights off a late write and a zombie, lets a reminder expire,
@@ -449,7 +449,7 @@ are called columnar, which sounds similar but means something else: they
 store all the values of one column together, so adding up a single
 column is quick.
 
-## Make it better
+## Make It Better
 
 PyColDB does a few things your gradebook doesn't yet, and each one makes
 a good next step:
