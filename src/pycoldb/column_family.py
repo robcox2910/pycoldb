@@ -142,6 +142,9 @@ class ColumnFamily:
     ) -> None:
         """Soft-delete a column by placing a tombstone.
 
+        The tombstone notes the time on this column family's clock (the
+        TTL manager's clock), so compaction can tell how old it is.
+
         Args:
             row_key: The row containing the column.
             column_name: The column to delete.
@@ -159,7 +162,7 @@ class ColumnFamily:
         if self.ttl_manager.is_expired(row_key, column_name):
             msg = f"Column '{column_name}' has expired in row '{row_key}'"
             raise ColumnNotFoundError(msg)
-        row.delete_column(column_name, timestamp=timestamp)
+        row.delete_column(column_name, timestamp=timestamp, now=self.ttl_manager.now())
         self.ttl_manager.remove_ttl(row_key, column_name)
 
     def delete_row(self, row_key: str, *, timestamp: float | None = None) -> None:
@@ -177,7 +180,7 @@ class ColumnFamily:
         """
         row = self._get_row(row_key)
         for col_name in row.column_names(self.ttl_manager):
-            row.delete_column(col_name, timestamp=timestamp)
+            row.delete_column(col_name, timestamp=timestamp, now=self.ttl_manager.now())
             self.ttl_manager.remove_ttl(row_key, col_name)
 
     def has_row(self, row_key: str) -> bool:

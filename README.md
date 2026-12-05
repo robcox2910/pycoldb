@@ -18,7 +18,7 @@ A column-family store is like a spreadsheet where every row can have different c
 - **TTL (time to live)** -- Columns can expire after a set number of seconds
 - **Tombstones** -- Deletes leave a marker behind, so an old write can't bring the data back (like Cassandra)
 - **Persistence** -- Save and load to JSON files
-- **Compaction** -- Remove expired and deleted entries to reclaim space
+- **Compaction** -- Remove expired entries, and deleted ones once their 10-day grace period is over, to reclaim space
 
 ## Quick Start
 

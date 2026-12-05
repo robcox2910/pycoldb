@@ -139,7 +139,7 @@ class TTLManager:
         self._entries: dict[tuple[str, str], TTLEntry] = {}
         self._clock = clock
 
-    def _now(self) -> float:
+    def now(self) -> float:
         """Return the current time from this manager's clock.
 
         Returns:
@@ -180,7 +180,7 @@ class TTLManager:
         """
         check_ttl(ttl_seconds)
         key = self._make_key(row_key, column_name)
-        self._entries[key] = TTLEntry(created_at=self._now(), ttl_seconds=ttl_seconds)
+        self._entries[key] = TTLEntry(created_at=self.now(), ttl_seconds=ttl_seconds)
 
     def is_expired(self, row_key: str, column_name: str) -> bool:
         """Check whether a column's TTL has expired.
@@ -200,7 +200,7 @@ class TTLManager:
         entry = self._entries.get(key)
         if entry is None:
             return False
-        return entry.is_expired(self._now())
+        return entry.is_expired(self.now())
 
     def remove_ttl(self, row_key: str, column_name: str) -> None:
         """Remove the TTL for a specific column.
@@ -223,7 +223,7 @@ class TTLManager:
             A list of column names that have expired.
 
         """
-        now = self._now()
+        now = self.now()
         expired: list[str] = []
         for (entry_row_key, column_name), entry in self._entries.items():
             if entry_row_key == row_key and entry.is_expired(now):

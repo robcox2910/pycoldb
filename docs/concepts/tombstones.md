@@ -52,3 +52,16 @@ print(grades.get_column("bob", "art").value)                      # new
 ## Cleaning Up Tombstones
 
 Tombstones take up space. Over time, you should clean them up using [compaction](compaction.md) -- that's like rewriting your notebook on a fresh page, leaving out all the crossed-out stuff.
+
+Compaction doesn't remove a tombstone straight away. It waits until the tombstone is at least 10 days old (the **grace period**, which you can change), so a late, older write still can't bring the column back. To know how old a tombstone is, it notes the time on the column family's clock when it is made, as `created_at`. That's a different time from `deleted_at`, which is the delete's place in the "last write wins" order.
+
+```python
+from pycoldb import ColumnFamily, Column
+
+grades = ColumnFamily(name="grades")
+grades.put("alice", Column(name="math", value="A+", timestamp=1000))
+grades.delete_column("alice", "math")
+tombstone = grades.get_tombstones()[0]
+print(tombstone.deleted_at)  # 1000 (the deleted write's time)
+print(tombstone.created_at > tombstone.deleted_at)  # True (the clock's time when it was made)
+```

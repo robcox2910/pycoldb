@@ -5,7 +5,7 @@
 Picture the school office at the end of term. The gradebooks are a mess:
 grades crossed out, sticky notes that ran out of time, corrections on top
 of corrections. So someone copies each gradebook onto fresh pages, leaving
-out everything crossed out or expired. That's
+out everything expired and everything crossed out long enough ago. That's
 [compaction](concepts/compaction.md).
 
 Before anyone throws the old pages away, the proofreader checks the copy.
@@ -115,7 +115,7 @@ is every other property:
 
 | Rule | Test |
 |---|---|
-| After compaction nothing deleted or expired is left, and the count says how much went | `test_compaction_leaves_no_tombstones_or_expired_columns` |
+| Once the tombstone grace period is over, compaction leaves nothing deleted or expired, and the count says how much went | `test_compaction_leaves_no_tombstones_or_expired_columns` |
 | Loading a saved keyspace gives back exactly the same families, rows, columns, deletes and TTLs | `test_save_then_load_gives_back_the_same_keyspace` |
 | Whatever bytes are in the file, loading gives a keyspace or a `PersistenceError`, never another error | `test_any_bytes_on_disk_load_or_raise_persistence_error` |
 | Whatever JSON is in the file, loading gives a keyspace or a `PersistenceError`, never another error | `test_any_json_on_disk_load_or_raise_persistence_error` |
@@ -166,12 +166,12 @@ class ColumnFamilyMachine(RuleBasedStateMachine):
         forgotten = 0
         for row in list(self.model):
             grades = self.model[row]
-            for name in [name for name, g in grades.items() if not self.is_live(g)]:
+            for name in [name for name, g in grades.items() if self.is_forgotten(g)]:
                 del grades[name]
                 forgotten += 1
             if not grades:
                 del self.model[row]
-        assert compact_column_family(self.cf) == forgotten
+        assert compact_column_family(self.cf, gc_grace_seconds=GRACE_SECONDS) == forgotten
 
     @invariant()
     def same_rows_and_grades(self) -> None:
@@ -194,9 +194,12 @@ Piece by piece:
   write wins, and a delete wins a tie). The real file has rules to write
   again, delete, wait, read and run range queries, and to change a
   `Column` after handing it in, to check the column family kept a copy.
-- **`compact`** checks a return value: the notebook crosses out its own
-  dead grades and counts them, and `compact_column_family` must report the
-  same count.
+- **`compact`** checks a return value: the notebook forgets its own dead
+  grades and counts them, and `compact_column_family` must report the
+  same count. A dead grade is one that has expired, or one that was
+  crossed out at least `GRACE_SECONDS` ago (`is_forgotten` checks this).
+  The model uses a grace period of 2 seconds instead of 10 days, so a
+  short story of waits sees tombstones both kept and removed.
 - **`rows = Bundle("rows")`** is a bag of row names used earlier in the
   story. Two random names almost never match, so without it the story
   would hardly ever write to the same row twice. `put_new_row` puts its row

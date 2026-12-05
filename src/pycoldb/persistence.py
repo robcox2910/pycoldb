@@ -184,7 +184,10 @@ def _check_row(key: str, data: object) -> None:
         _require(isinstance(tombstone, dict), f"tombstone '{name}' in row '{key}' is not an object")
         mark = _as_object(tombstone)
         _require(
-            mark.get("column_name") == name and _is_number(mark.get("deleted_at")),
+            mark.get("column_name") == name
+            and _is_number(mark.get("deleted_at"))
+            # Files saved before tombstones had a created_at may leave it out.
+            and ("created_at" not in mark or _is_number(mark["created_at"])),
             f"tombstone '{name}' in row '{key}' isn't a saved tombstone",
         )
         # A write takes the tombstone away, and a delete takes the column away.
