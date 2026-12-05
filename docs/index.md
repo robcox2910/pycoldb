@@ -19,7 +19,7 @@ Imagine a school where every student has a record card. In a regular school data
 | Alice   | A+   | A       | B+  | ---   |
 | Bob     | B    | ---     | --- | A     |
 
-See all those "---" empty spots? That's wasted space! Alice doesn't take Music, and Bob doesn't take Science or Art.
+See all those "---" empty spots? Every row has to have a place for every subject, even ones the student doesn't take. Alice doesn't take Music, and Bob doesn't take Science or Art.
 
 In a column-family store, each student's card only has the columns they actually need:
 
@@ -27,7 +27,7 @@ In a column-family store, each student's card only has the columns they actually
 
 **Bob's card:** `math: B`, `music: A`
 
-No wasted space! Each row stores only what it needs.
+No empty spots! Each row stores only what it needs.
 
 ## Key Concepts
 
@@ -45,7 +45,7 @@ The top-level container that holds multiple column families. It's like the entir
 
 ## Real-World Uses
 
-Column-family stores like **Apache Cassandra** and **HBase** are used by:
+Column-family stores like **Apache Cassandra** and **HBase** have been used by companies such as:
 - **Netflix** -- tracking what millions of users are watching
 - **Instagram** -- storing user feeds and messages
 - **Spotify** -- managing playlists and listening history
@@ -56,6 +56,8 @@ They're great when:
 - You need fast reads and writes
 
 ## Install
+
+PyColDB needs Python 3.14 or newer. Install it with pip, Python's package installer:
 
 ```bash
 pip install fromscratch-pycoldb
@@ -87,9 +89,13 @@ grade = school.get_column("grades", "alice", "math")
 print(f"Alice's math grade: {grade.value}")  # A+
 ```
 
-## Build Your Own
+## Where to Start
 
 Want to build one yourself first? The
 [step-by-step tutorial](tutorial.md) has you write a tiny column-family
-store, with timestamps, tombstones, TTL and compaction, in about 70 lines
-of plain Python.
+store, with timestamps, tombstones, TTL (time to live) and compaction, in
+about 70 lines of plain Python.
+
+Then read the concept pages in order, starting with
+[Columns](concepts/columns.md), the smallest piece of data, and working up
+to rows, column families and keyspaces.

@@ -15,7 +15,8 @@ So we save like a careful student copying out their homework:
    (``Path.replace``). There is never a moment with no complete file: you
    see either the old version or the new one, never half of each.
 
-Real databases (SQLite, PostgreSQL, Redis) all use this same trick.
+Lots of programs save whole files this way; Redis, for example, writes
+its snapshot file to a temporary file and then swaps it in.
 """
 
 import contextlib

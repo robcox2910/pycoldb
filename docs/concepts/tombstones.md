@@ -4,7 +4,7 @@
 
 Imagine writing in a notebook with a pen (not a pencil!). When you make a mistake, you can't erase it. Instead, you draw a line through it. That crossed-out text is still visible, but everyone knows to ignore it.
 
-A **tombstone** works the same way. When you delete data in a column-family store, it's not immediately removed. Instead, a special marker (the tombstone) is placed saying "this data was deleted."
+A **tombstone** works the same way. When you delete a column, a special marker (the tombstone) is left behind saying "this column was deleted, and when." In PyColDB the old value itself goes straight away; it's the marker that stays until compaction cleans it up.
 
 ## Why Not Just Delete It?
 
@@ -44,9 +44,11 @@ column back. If the two are exactly the same time, the delete wins.
 grades.put("bob", Column(name="art", value="B", timestamp=2000))
 grades.delete_column("bob", "art")                                # deleted at 2000
 grades.put("bob", Column(name="art", value="old", timestamp=1000))  # too old: ignored
+print(grades.has_row("bob"))                                      # False
 grades.put("bob", Column(name="art", value="new", timestamp=3000))  # newer: it's back!
+print(grades.get_column("bob", "art").value)                      # new
 ```
 
 ## Cleaning Up Tombstones
 
-Tombstones take up space. Over time, you should clean them up using **compaction** -- that's like rewriting your notebook on a fresh page, leaving out all the crossed-out stuff.
+Tombstones take up space. Over time, you should clean them up using [compaction](compaction.md) -- that's like rewriting your notebook on a fresh page, leaving out all the crossed-out stuff.

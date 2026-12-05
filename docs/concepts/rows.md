@@ -32,4 +32,4 @@ print(bob.column_names())    # ['math', 'music']
 
 ## Row Keys
 
-Every row needs a unique key, just like every student needs a unique student ID. If you try to add data with the same key, it updates the existing row instead of creating a new one.
+Every row needs a unique key, just like every student needs a unique student ID. When you add data to a [column family](column_families.md) with a key that's already there, it goes into the existing row instead of creating a new one.

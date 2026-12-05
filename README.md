@@ -12,11 +12,11 @@ A column-family store is like a spreadsheet where every row can have different c
 - **Rows** -- Flexible records where each row has its own set of columns
 - **Column Families** -- Named groups of rows (like gradebooks)
 - **Keyspaces** -- Top-level containers for column families (like a school)
-- **CRUD** -- Insert, read, update, and delete columns within rows
+- **Insert, read, update and delete** -- columns within rows
 - **Range Queries** -- Get rows by key range (e.g., keys from "A" to "M")
 - **Column Filtering** -- Get only specific columns from a row
-- **TTL** -- Columns can expire after a time-to-live
-- **Tombstones** -- Soft deletion with markers (like Cassandra)
+- **TTL (time to live)** -- Columns can expire after a set number of seconds
+- **Tombstones** -- Deletes leave a marker behind, so an old write can't bring the data back (like Cassandra)
 - **Persistence** -- Save and load to JSON files
 - **Compaction** -- Remove expired and deleted entries to reclaim space
 
@@ -56,8 +56,15 @@ restored = load_keyspace("school.json")
 
 ## Installation
 
+PyColDB needs Python 3.14 or newer.
+
 ```bash
-# From source
+pip install fromscratch-pycoldb
+```
+
+To work on the code itself, clone it and install it with [uv](https://docs.astral.sh/uv/getting-started/installation/):
+
+```bash
 git clone https://github.com/robcox2910/pycoldb.git
 cd pycoldb
 uv sync --all-extras

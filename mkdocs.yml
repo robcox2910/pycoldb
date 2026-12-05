@@ -51,14 +51,14 @@ markdown_extensions:
 nav:
   - Home: index.md
   - "Tutorial: Build Your Own": tutorial.md
-  - Column Families -- Gradebooks: concepts/column_families.md
   - Columns -- The Building Blocks: concepts/columns.md
-  - Compaction -- Cleaning Up: concepts/compaction.md
-  - Keyspaces -- The Whole School: concepts/keyspaces.md
   - Rows -- Student Records: concepts/rows.md
-  - Saving Safely -- Never Half a File: concepts/saving-safely.md
+  - Column Families -- Gradebooks: concepts/column_families.md
+  - Keyspaces -- The Whole School: concepts/keyspaces.md
   - Tombstones -- Crossing Out Instead of Erasing: concepts/tombstones.md
   - TTL -- Temporary Sticky Notes: concepts/ttl.md
+  - Compaction -- Cleaning Up: concepts/compaction.md
+  - Saving Safely -- Never Half a File: concepts/saving-safely.md
   - Property Testing -- Copying Out the Gradebook: property-testing.md
   # series-nav:start
   - The series:
