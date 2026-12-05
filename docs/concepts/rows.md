@@ -1,6 +1,11 @@
+---
+title: "Rows -- Student Records"
+description: "A row is a record card with a unique key, and each row stores only the columns it needs."
+---
+
 # Rows -- Student Records
 
-## What is a Row?
+## What Is a Row?
 
 A row is like a **student's record card**. Each card has:
 - A **key** (the student's unique ID, like their name)
@@ -33,3 +38,7 @@ print(bob.column_names())    # ['math', 'music']
 ## Row Keys
 
 Every row needs a unique key, just like every student needs a unique student ID. When you add data to a [column family](column_families.md) with a key that's already there, it goes into the existing row instead of creating a new one.
+
+## What's Next
+
+Next, collect rows into a named group: [Column Families -- Gradebooks](column_families.md).

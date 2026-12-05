@@ -1,3 +1,8 @@
+---
+title: "Property Testing -- Copying Out the Gradebook"
+description: "Property-based testing with Hypothesis: state a rule, let the computer invent thousands of gradebooks, and check compaction and saving never change an answer."
+---
+
 # Property Testing (Copying Out the Gradebook)
 
 ## The Proofreader
@@ -10,7 +15,7 @@ out everything expired and everything crossed out long enough ago. That's
 
 Before anyone throws the old pages away, the proofreader checks the copy.
 The usual way to check would be to pick one student, say alice, cross out
-her math grade, copy the book, and make sure her math grade is still gone.
+her maths grade, copy the book, and make sure her maths grade is still gone.
 That's an **example test**. It's useful, but it only tells you about the
 one gradebook you thought of.
 
@@ -228,7 +233,7 @@ Open `src/pycoldb/column_family.py`, find `delete_row`, and change the
 line inside its loop, as if you'd forgotten to pass on the time:
 
 ```python
-            row.delete_column(col_name)  # was: row.delete_column(col_name, timestamp=timestamp)
+            row.delete_column(col_name, now=self.ttl_manager.now())  # was: ..., timestamp=timestamp, now=...
 ```
 
 Now `delete_row` ignores the time you give it and stamps each tombstone
@@ -393,3 +398,7 @@ in the column family, what should be true of the keys it gives back, for
 any start and end? What's the strategy for the start and end? What's the
 `assert`? Run it and watch it pass. Then break `range_query` on purpose,
 say by changing a `<` to `<=`, and watch the proofreader find it.
+
+## What's Next
+
+You've reached the end of PyColDB. Go back to the [home page](index.md), or build your own in the [tutorial](tutorial.md) if you haven't yet.

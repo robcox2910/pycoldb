@@ -1,3 +1,8 @@
+---
+title: "Saving Safely -- Never Half a File"
+description: "Save a keyspace to a JSON file in a way that never leaves half a file behind, and refuse damaged files when loading."
+---
+
 # Saving Safely -- Never Half a File
 
 PyColDB keeps everything in memory, so it's gone when your program ends.
@@ -32,3 +37,7 @@ At every moment there's a complete file: the old one or the new one, never
 half of each. Lots of programs save whole files this way; Redis, for
 example, writes its snapshot file to a temporary file and then swaps it in.
 The code lives in `atomic.py`.
+
+## What's Next
+
+Next, see how PyColDB is tested with thousands of made-up gradebooks: [Property Testing -- Copying Out the Gradebook](../property-testing.md).

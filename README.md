@@ -1,6 +1,8 @@
 # PyColDB
 
-An educational column-family store (wide-column database) built from scratch in Python. Part of the **PyLearn** platform for kids aged 12+.
+Build your own column-family database in Python, where every row can have its own columns, with timestamps, tombstones, TTL and compaction.
+
+Part of the [From scratch in Python](https://robcox2910.github.io/) series.
 
 ## What is a Column-Family Store?
 

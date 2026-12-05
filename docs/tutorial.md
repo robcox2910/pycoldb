@@ -114,11 +114,13 @@ returns `False`.
 To see it working, the clock has to move. Add this method to
 `Gradebook`:
 
+<!-- fmt:off -->
 ```python
     def tick(self, minutes):
         """Move the pretend clock forward."""
         self.clock += minutes
 ```
+<!-- fmt:on -->
 
 Now give Bob a new grade ten minutes later, and then pretend a slow
 computer finally delivers an old grade it wrote at minute 5:
@@ -161,6 +163,7 @@ Then add three methods to `Gradebook`. `delete` writes the tombstone,
 `is_live` says whether a cell should be shown, and `get_row` reads a card
 while skipping every cell that isn't live:
 
+<!-- fmt:off -->
 ```python
     def delete(self, row_key, column, written_at=None):
         """Cross a cell out by writing a tombstone over it."""
@@ -177,6 +180,7 @@ while skipping every cell that isn't live:
         row = self.rows.get(row_key, {})
         return {name: cell.value for name, cell in sorted(row.items()) if self.is_live(cell)}
 ```
+<!-- fmt:on -->
 
 The last line of `is_live` checks whether the cell has expired. A cell
 with no TTL has `expires_at` set to `None`, so for now every cell that
@@ -222,11 +226,13 @@ all been crossed out or have expired shouldn't count, so `row_keys` only
 keeps cards that still have something live on them. Add it to
 `Gradebook`:
 
+<!-- fmt:off -->
 ```python
     def row_keys(self):
         """Return the keys of the cards that still have at least one live cell."""
         return sorted(key for key in self.rows if self.get_row(key))
 ```
+<!-- fmt:on -->
 
 Give a new student, Dan, a reminder that lasts 30 minutes, and watch it
 fall off:
@@ -260,6 +266,7 @@ like copying your notebook out onto a fresh page and leaving the
 crossed-out bits behind. It removes every cell that isn't live, then
 throws away any card left with nothing on it. Add this last method:
 
+<!-- fmt:off -->
 ```python
     def compact(self):
         """Throw away tombstones, expired cells and empty cards; return how many cells went."""
@@ -274,6 +281,7 @@ throws away any card left with nothing on it. Add this last method:
                 del self.rows[row_key]
         return removed
 ```
+<!-- fmt:on -->
 
 Cross out Alice's science grade, then compact:
 

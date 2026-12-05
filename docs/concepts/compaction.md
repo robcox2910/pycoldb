@@ -1,6 +1,11 @@
+---
+title: "Compaction -- Cleaning Up"
+description: "Compaction tidies away expired columns and old tombstones, keeping each tombstone for a grace period first, without changing any answer."
+---
+
 # Compaction -- Cleaning Up
 
-## What is Compaction?
+## What Is Compaction?
 
 After a while, your data can get messy. You've got:
 - **Tombstones** (crossed-out data waiting to be cleaned up)
@@ -101,3 +106,7 @@ longer, and a shorter one frees space sooner.
 ## When Does Compaction Happen?
 
 In real databases like Cassandra, compaction runs automatically in the background. In our educational version, you call it manually whenever you want to clean up. This lets you see exactly what's happening and learn how it works!
+
+## What's Next
+
+Next, keep your data when the program ends: [Saving Safely -- Never Half a File](saving-safely.md).
