@@ -50,6 +50,7 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+  - "Tutorial: Build Your Own": tutorial.md
   - Column Families -- Gradebooks: concepts/column_families.md
   - Columns -- The Building Blocks: concepts/columns.md
   - Compaction -- Cleaning Up: concepts/compaction.md

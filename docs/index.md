@@ -86,3 +86,10 @@ school.put("grades", "bob", Column(name="music", value="A"))
 grade = school.get_column("grades", "alice", "math")
 print(f"Alice's math grade: {grade.value}")  # A+
 ```
+
+## Build Your Own
+
+Want to build one yourself first? The
+[step-by-step tutorial](tutorial.md) has you write a tiny column-family
+store, with timestamps, tombstones, TTL and compaction, in about 70 lines
+of plain Python.
