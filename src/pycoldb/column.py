@@ -32,7 +32,7 @@ class Column:
 
     Attributes:
         name: The column name (like a spreadsheet header).
-        value: The stored data (can be any JSON-serializable value).
+        value: The stored data: a string, int, float, bool or None.
         timestamp: When this column was last written (epoch seconds).
             If not provided, uses the current time.
 

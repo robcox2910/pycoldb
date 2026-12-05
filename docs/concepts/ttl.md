@@ -33,6 +33,6 @@ token = cache.get_column("user123", "token")
 
 ## How Does It Work?
 
-Under the hood, the TTL manager records when each column was created and how long it should live. Every time you try to read a column, it checks: "Has this column's time run out?" If yes, it acts as if the column doesn't exist.
+Under the hood, the TTL manager records when each column's TTL was set and how long it should live. Every write that sets a TTL starts the countdown again. Every time you try to read a column, it checks: "Has this column's time run out?" If yes, it acts as if the column doesn't exist.
 
 The actual data isn't deleted right away -- it sticks around until **compaction** cleans it up. This is more efficient than constantly checking and deleting expired data.
