@@ -2,7 +2,7 @@
 
 Think of a keyspace as an entire **school**. Inside the school, there
 are many different classes (column families), each with their own
-gradebooks. The school organizes everything together.
+gradebooks. The school organises everything together.
 
 In real databases like Cassandra, a keyspace is similar to a "database"
 in MySQL or PostgreSQL. It groups related column families together and
@@ -33,7 +33,7 @@ from pycoldb.errors import (
 class Keyspace:
     """A named container for multiple column families.
 
-    A keyspace is the highest level of organization, like a school
+    A keyspace is the highest level of organisation, like a school
     that contains many classrooms (column families).
 
     Attributes:

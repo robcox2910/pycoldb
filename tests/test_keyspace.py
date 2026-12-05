@@ -128,10 +128,10 @@ class TestKeyspaceCRUD:
 
 
 class TestKeyspaceSerialization:
-    """Test keyspace serialization."""
+    """Test keyspace serialisation."""
 
     def test_roundtrip(self) -> None:
-        """Verify roundtrip serialization preserves all data."""
+        """Verify roundtrip serialisation preserves all data."""
         ks = Keyspace(name="school")
         ks.create_column_family("grades")
         ks.put("grades", "alice", Column(name="math", value=VALUE_95, timestamp=TIMESTAMP_1000))

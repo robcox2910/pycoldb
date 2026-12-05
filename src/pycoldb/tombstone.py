@@ -56,7 +56,7 @@ class Tombstone:
     created_at: float = field(default_factory=time.time)
 
     def to_dict(self) -> dict[str, str | float]:
-        """Convert this tombstone to a dictionary for serialization.
+        """Convert this tombstone to a dictionary for serialisation.
 
         Returns:
             A dictionary with column_name, deleted_at and created_at keys.

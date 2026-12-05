@@ -29,7 +29,7 @@ from pycoldb.keyspace import Keyspace
 def save_keyspace(keyspace: Keyspace, file_path: str | Path) -> None:
     """Save a keyspace to a JSON file.
 
-    Serialize all the keyspace's data (column families, rows, columns,
+    Serialise all the keyspace's data (column families, rows, columns,
     tombstones, TTL settings) into a JSON file.
 
     Args:
@@ -53,7 +53,7 @@ def save_keyspace(keyspace: Keyspace, file_path: str | Path) -> None:
 def load_keyspace(file_path: str | Path) -> Keyspace:
     """Load a keyspace from a JSON file.
 
-    Deserialize a keyspace from a previously saved JSON file,
+    Deserialise a keyspace from a previously saved JSON file,
     restoring all column families, rows, columns, tombstones,
     and TTL settings.
 
@@ -61,7 +61,7 @@ def load_keyspace(file_path: str | Path) -> Keyspace:
         file_path: Path to the JSON file to load.
 
     Returns:
-        The deserialized Keyspace.
+        The deserialised Keyspace.
 
     Raises:
         PersistenceError: If the file cannot be read or parsed, or isn't

@@ -138,10 +138,10 @@ class TestColumnFamilyMetadata:
 
 
 class TestColumnFamilySerialization:
-    """Test serialization of column families."""
+    """Test serialisation of column families."""
 
     def test_roundtrip(self) -> None:
-        """Verify roundtrip serialization preserves data."""
+        """Verify roundtrip serialisation preserves data."""
         cf = ColumnFamily(name="grades")
         cf.put("alice", Column(name="math", value=VALUE_95, timestamp=TIMESTAMP_1000))
         cf.put("bob", Column(name="science", value=VALUE_88, timestamp=TIMESTAMP_2000))

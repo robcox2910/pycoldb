@@ -149,7 +149,7 @@ class TestRowFiltering:
 
 
 class TestRowSerialization:
-    """Test row serialization to/from dictionaries."""
+    """Test row serialisation to/from dictionaries."""
 
     def test_to_dict(self) -> None:
         """Convert a row to a dictionary."""
