@@ -215,6 +215,9 @@ DAMAGED_FILES = {
     "column both live and deleted": _save_file(
         tombstones={"math": {"column_name": "math", "deleted_at": 1.0}}
     ).encode(),
+    "tombstone created_at is text": _save_file(
+        tombstones={"art": {"column_name": "art", "deleted_at": 1.0, "created_at": "1"}}
+    ).encode(),
     "the same TTL twice": _save_file(
         ttl=[{"row_key": "alice", "column_name": "math", "created_at": 1.0, "ttl_seconds": 5.0}] * 2
     ).encode(),
@@ -245,3 +248,17 @@ class TestDamagedSaveFiles:
             encoding="utf-8",
         )
         assert load_keyspace(path).get_column_family("grades").ttl_manager.entry_count == 1
+
+
+OLD_DELETED_AT = 1.0
+
+
+def test_tombstone_saved_without_created_at_still_loads(tmp_path: Path) -> None:
+    """A file saved before tombstones had created_at loads, counting the grace from deleted_at."""
+    path = tmp_path / "saved.json"
+    path.write_text(
+        _save_file(tombstones={"art": {"column_name": "art", "deleted_at": OLD_DELETED_AT}}),
+        encoding="utf-8",
+    )
+    (tombstone,) = load_keyspace(path).get_column_family("grades").get_tombstones()
+    assert tombstone.created_at == OLD_DELETED_AT

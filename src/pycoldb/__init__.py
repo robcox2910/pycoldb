@@ -19,7 +19,7 @@ Quick Start:
 
 from pycoldb.column import Column
 from pycoldb.column_family import ColumnFamily
-from pycoldb.compaction import compact_all, compact_column_family
+from pycoldb.compaction import GC_GRACE_SECONDS, compact_all, compact_column_family
 from pycoldb.errors import (
     ColumnFamilyAlreadyExistsError,
     ColumnFamilyNotFoundError,
@@ -39,6 +39,7 @@ from pycoldb.tombstone import Tombstone
 from pycoldb.ttl import TTLEntry, TTLManager
 
 __all__ = [
+    "GC_GRACE_SECONDS",
     "Column",
     "ColumnFamily",
     "ColumnFamilyAlreadyExistsError",

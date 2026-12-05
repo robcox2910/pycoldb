@@ -25,7 +25,7 @@ from hypothesis import given
 from hypothesis import strategies as st
 
 from pycoldb.column_family import ColumnFamily
-from pycoldb.compaction import compact_column_family
+from pycoldb.compaction import GC_GRACE_SECONDS, compact_column_family
 from pycoldb.errors import ColumnNotFoundError, PersistenceError, RowNotFoundError
 from pycoldb.keyspace import Keyspace
 from pycoldb.persistence import load_keyspace, save_keyspace
@@ -190,11 +190,12 @@ def test_compaction_never_changes_what_reads_return(story: list[Step]) -> None:
 
 @given(story=stories(few_names()))
 def test_compaction_leaves_no_tombstones_or_expired_columns(story: list[Step]) -> None:
-    """After compaction nothing deleted or expired is left, and the count says how much went."""
+    """Once the grace period is over, compaction leaves nothing deleted or expired, and counts it."""
     clock = PretendClock()
     cf = ColumnFamily(name="grades", ttl_manager=TTLManager(clock=clock))
     for step in story:
         play(step, cf, clock)
+    clock.now += GC_GRACE_SECONDS  # every tombstone has now waited out its grace period
     tombstones = len(cf.get_tombstones())
     expired = sum(len(cf.ttl_manager.get_expired_columns(row)) for row in cf.rows)
     assert compact_column_family(cf) == tombstones + expired

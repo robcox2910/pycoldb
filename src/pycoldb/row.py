@@ -104,7 +104,9 @@ class Row:
             raise ColumnNotFoundError(msg)
         return self.columns[name]
 
-    def delete_column(self, name: str, *, timestamp: float | None = None) -> None:
+    def delete_column(
+        self, name: str, *, timestamp: float | None = None, now: float | None = None
+    ) -> None:
         """Soft-delete a column by placing a tombstone.
 
         The column data is removed but a tombstone marker is left
@@ -116,10 +118,15 @@ class Row:
         timestamp, or ``timestamp`` if you give one. Any later write that
         is not newer than that stamp is ignored.
 
+        The tombstone also notes when it was made (``now``), which is
+        where compaction starts counting its grace period.
+
         Args:
             name: The column name to delete.
             timestamp: When the delete happened (defaults to the deleted
                 column's timestamp).
+            now: The clock's time as the tombstone is made (defaults to
+                the computer's real clock).
 
         Raises:
             ColumnNotFoundError: If the column doesn't exist.
@@ -130,7 +137,10 @@ class Row:
             raise ColumnNotFoundError(msg)
         deleted = self.columns.pop(name)
         deleted_at = deleted.timestamp if timestamp is None else timestamp
-        self.tombstones[name] = Tombstone(column_name=name, deleted_at=deleted_at)
+        tombstone = Tombstone(column_name=name, deleted_at=deleted_at)
+        if now is not None:
+            tombstone.created_at = now
+        self.tombstones[name] = tombstone
 
     def has_column(self, name: str, ttl_manager: TTLManager | None = None) -> bool:
         """Check whether a column exists and is still visible.

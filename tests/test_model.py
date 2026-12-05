@@ -14,8 +14,8 @@ shrinks the story to the shortest list of steps that still goes wrong.
 
 The model is deliberately *not* a copy of ``ColumnFamily``'s code. It is a
 plain notebook of the rules in the docs (the newest write wins, a delete
-wins a tie, an expired grade is gone, compaction forgets what's crossed
-out), so when the two disagree, the column family is the one to suspect.
+wins a tie, an expired grade is gone, compaction forgets an expired grade
+and a crossed-out grade once its grace period is over), so when the two disagree, the column family is the one to suspect.
 
 Time comes from a pretend clock that only moves when the story says
 "wait", so TTLs expire instantly and the test never sleeps.
@@ -57,6 +57,11 @@ class Grade:
     timestamp: float
     deleted_at: float | None = None
     expires_at: float | None = None
+    crossed_out_at: float | None = None  # the clock's time when it was crossed out
+
+
+# A short grace period, so a story of a few waits sees tombstones both kept and dropped.
+GRACE_SECONDS = 2.0
 
 
 def bad_ttls() -> st.SearchStrategy[float]:
@@ -174,6 +179,7 @@ class ColumnFamilyMachine(RuleBasedStateMachine):
         self.cf.delete_column(row, name, timestamp=timestamp)
         grade.deleted_at = grade.timestamp if timestamp is None else timestamp
         grade.expires_at = None
+        grade.crossed_out_at = self.clock.now
 
     @rule(row=st.one_of(rows, any_names()), timestamp=delete_times())
     def delete_row(self, row: str, timestamp: float | None) -> None:
@@ -187,6 +193,7 @@ class ColumnFamilyMachine(RuleBasedStateMachine):
         for grade in live.values():
             grade.deleted_at = grade.timestamp if timestamp is None else timestamp
             grade.expires_at = None
+            grade.crossed_out_at = self.clock.now
 
     # --- Time and tidying ----------------------------------------------------
 
@@ -195,18 +202,24 @@ class ColumnFamilyMachine(RuleBasedStateMachine):
         """Move the pretend clock forward a few seconds."""
         self.clock.now += seconds
 
+    def is_forgotten(self, grade: Grade) -> bool:
+        """Say whether compaction forgets this grade: expired, or crossed out long enough ago."""
+        if grade.crossed_out_at is not None:
+            return self.clock.now - grade.crossed_out_at >= GRACE_SECONDS
+        return not self.is_live(grade)
+
     @rule()
     def compact(self) -> None:
-        """Compact: the notebook forgets crossed-out and expired grades, and the count matches."""
+        """Compact: the notebook forgets expired grades and old crossings-out, and the count matches."""
         forgotten = 0
         for row in list(self.model):
             grades = self.model[row]
-            for name in [name for name, g in grades.items() if not self.is_live(g)]:
+            for name in [name for name, g in grades.items() if self.is_forgotten(g)]:
                 del grades[name]
                 forgotten += 1
             if not grades:
                 del self.model[row]
-        assert compact_column_family(self.cf) == forgotten
+        assert compact_column_family(self.cf, gc_grace_seconds=GRACE_SECONDS) == forgotten
 
     # --- Reading -------------------------------------------------------------
 

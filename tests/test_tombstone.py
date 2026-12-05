@@ -47,3 +47,22 @@ class TestTombstoneSerialization:
         restored = Tombstone.from_dict(original.to_dict())
         assert restored.column_name == original.column_name
         assert restored.deleted_at == original.deleted_at
+
+
+CREATED_AT_5000 = 5000.0
+
+
+class TestTombstoneCreatedAt:
+    """Test the clock time a tombstone was made, which starts its grace period."""
+
+    def test_created_at_round_trips(self) -> None:
+        """created_at survives to_dict and from_dict."""
+        original = Tombstone(
+            column_name="x", deleted_at=DELETED_AT_1000, created_at=CREATED_AT_5000
+        )
+        assert Tombstone.from_dict(original.to_dict()).created_at == CREATED_AT_5000
+
+    def test_old_saves_without_created_at_fall_back_to_deleted_at(self) -> None:
+        """A tombstone saved before created_at existed uses deleted_at instead."""
+        data: dict[str, str | float] = {"column_name": "x", "deleted_at": DELETED_AT_2000}
+        assert Tombstone.from_dict(data).created_at == DELETED_AT_2000
