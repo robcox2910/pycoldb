@@ -1,6 +1,11 @@
+---
+title: "Tombstones -- Crossing Out Instead of Erasing"
+description: "A delete leaves a tombstone behind so an old, late write can't bring the data back, and compaction keeps it for a grace period."
+---
+
 # Tombstones -- Crossing Out Instead of Erasing
 
-## What is a Tombstone?
+## What Is a Tombstone?
 
 Imagine writing in a notebook with a pen (not a pencil!). When you make a mistake, you can't erase it. Instead, you draw a line through it. That crossed-out text is still visible, but everyone knows to ignore it.
 
@@ -26,7 +31,7 @@ grades.delete_column("alice", "math")
 # The tombstone is there
 tombstones = grades.get_tombstones()
 print(len(tombstones))  # 1
-print(tombstones[0].column_name)  # 'math'
+print(tombstones[0].column_name)  # math
 ```
 
 ## Stopping the Zombies: Tombstones Have a Time
@@ -65,3 +70,7 @@ tombstone = grades.get_tombstones()[0]
 print(tombstone.deleted_at)  # 1000 (the deleted write's time)
 print(tombstone.created_at > tombstone.deleted_at)  # True (the clock's time when it was made)
 ```
+
+## What's Next
+
+Next, make data disappear on its own after a while: [TTL -- Temporary Sticky Notes](ttl.md).

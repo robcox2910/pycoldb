@@ -1,8 +1,62 @@
 ---
 title: "Build your own column-family database in Python"
+description: "Build your own column-family (wide-column) database in Python: sparse rows, last-write-wins timestamps, tombstones, TTL and compaction, explained for learners."
 ---
 
 # PyColDB: Build your own column-family database in Python
+
+A column-family database is like a school where every student has a record card, and each card lists only the subjects that student takes. PyColDB is a small one written in plain Python, in the style of Apache Cassandra, so you can see how it stores rows that each have their own columns.
+
+## What You'll Learn
+
+- How a row can hold its own set of columns, with no empty spaces for the ones it doesn't have
+- How timestamps decide which write wins when two writes change the same column
+- How a delete leaves a tombstone behind, so an old write can't bring the data back
+- How TTL (time to live) makes data expire on its own
+- How compaction tidies away expired data and old tombstones without changing any answer
+- How to save your data to a file and load it back without ever leaving half a file
+
+## Where to Start
+
+1. Build one yourself in the [step-by-step tutorial](tutorial.md): a tiny column-family store, with timestamps, tombstones, TTL and compaction, in about 70 lines of plain Python.
+2. Read the first concept page, [Columns -- The Building Blocks](concepts/columns.md), about the smallest piece of data.
+3. Then follow the menu in order, working up through rows, column families and keyspaces. Each page ends with a link to the next one.
+
+## Install
+
+You need Python 3.14 or newer. Install PyColDB with pip, Python's package installer:
+
+```bash
+pip install fromscratch-pycoldb
+```
+
+Then try it in Python:
+
+```python
+from pycoldb import Keyspace, Column
+
+# Create a school (keyspace)
+school = Keyspace(name="school")
+
+# Create a gradebook (column family)
+school.create_column_family("grades")
+
+# Add grades for Alice (she takes math and science)
+school.put("grades", "alice", Column(name="math", value="A+"))
+school.put("grades", "alice", Column(name="science", value="A"))
+
+# Add grades for Bob (he takes math and music)
+school.put("grades", "bob", Column(name="math", value="B"))
+school.put("grades", "bob", Column(name="music", value="A"))
+
+# Read Alice's math grade
+grade = school.get_column("grades", "alice", "math")
+print(f"Alice's math grade: {grade.value}")  # Alice's math grade: A+
+```
+
+Or get the whole series at once with `pip install fromscratch-pystack`.
+
+To read the code or run the tests, clone it from [GitHub](https://github.com/robcox2910/pycoldb). Working from a clone, you'll need [uv](https://docs.astral.sh/uv/getting-started/installation/), which installs everything with `uv sync --all-extras`; then `uv run pytest` runs the tests.
 
 ## The Spreadsheet That Breaks the Rules
 
@@ -14,7 +68,7 @@ A **column-family store** is like a spreadsheet that breaks that rule. Each row 
 
 Imagine a school where every student has a record card. In a regular school database (like a spreadsheet), every student's card would look identical:
 
-| Student | Math | Science | Art | Music |
+| Student | Maths | Science | Art | Music |
 |---------|------|---------|-----|-------|
 | Alice   | A+   | A       | B+  | ---   |
 | Bob     | B    | ---     | --- | A     |
@@ -55,47 +109,4 @@ They're great when:
 - You have LOTS of data (billions of rows)
 - You need fast reads and writes
 
-## Install
-
-PyColDB needs Python 3.14 or newer. Install it with pip, Python's package installer:
-
-```bash
-pip install fromscratch-pycoldb
-```
-
-Or get the whole series at once with `pip install fromscratch-pystack`. To read the code or run the tests, clone it from [GitHub](https://github.com/robcox2910/pycoldb).
-
-## Getting Started
-
-```python
-from pycoldb import Keyspace, Column
-
-# Create a school (keyspace)
-school = Keyspace(name="school")
-
-# Create a gradebook (column family)
-school.create_column_family("grades")
-
-# Add grades for Alice (she takes math and science)
-school.put("grades", "alice", Column(name="math", value="A+"))
-school.put("grades", "alice", Column(name="science", value="A"))
-
-# Add grades for Bob (he takes math and music)
-school.put("grades", "bob", Column(name="math", value="B"))
-school.put("grades", "bob", Column(name="music", value="A"))
-
-# Read Alice's math grade
-grade = school.get_column("grades", "alice", "math")
-print(f"Alice's math grade: {grade.value}")  # A+
-```
-
-## Where to Start
-
-Want to build one yourself first? The
-[step-by-step tutorial](tutorial.md) has you write a tiny column-family
-store, with timestamps, tombstones, TTL (time to live) and compaction, in
-about 70 lines of plain Python.
-
-Then read the concept pages in order, starting with
-[Columns](concepts/columns.md), the smallest piece of data, and working up
-to rows, column families and keyspaces.
+This project is part of the [From scratch in Python](https://robcox2910.github.io/) series.
